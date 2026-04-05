@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🛡️ Aegis-AI | Cyber Scanner</title>
+    <style>
+        :root {
+            --primary: #00f2fe;
+            --secondary: #4facfe;
+            --dark: #0f172a;
+            --accent: #22c55e;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+       .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text; /* Ye pehle se hai */
+            background-clip: text;         /* Ye nayi line add kijiye */
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 900px;
+            margin: 60px auto;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            text-align: center;
+        }
+
+        h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        p { color: #94a3b8; margin-bottom: 30px; }
+
+        /* Input & Button */
+        .search-box {
+            display: flex;
+            gap: 10px;
+            background: rgba(0,0,0,0.2);
+            padding: 8px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        input[type="text"] {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: white;
+            padding: 12px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .scan-btn {
+            background: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+            color: #0f172a;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .scan-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
+        }
+
+        /* Result Section */
+        .result-card {
+            margin-top: 40px;
+            text-align: left;
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid var(--primary);
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        pre {
+            background: #000;
+            padding: 15px;
+            border-radius: 8px;
+            color: var(--accent);
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: auto;
+            border-left: 3px solid var(--accent);
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-pdf { background: #22c55e; color: white; border: none; }
+        .btn-history { background: #6366f1; color: white; border: none; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">🛡️ AEGIS-AI</div>
+    <div style="font-size: 0.9rem; color: #94a3b8;">
+        User: <span style="color: var(--primary);">{{ name }}</span> | 
+        <a href="/logout" style="color: #ef4444; text-decoration: none; margin-left: 10px;">Logout</a>
+    </div>
+</nav>
+
+<div class="container">
+    <h1>Vulnerability Scanner</h1>
+    <p>Analyze URLs for security threats in real-time.</p>
+    
+    <form action="/scan" method="POST" class="search-box">
+        <input type="text" name="url" placeholder="Enter target URL (e.g., https://example.com)" required>
+        <button type="submit" class="scan-btn">Initiate Scan</button>
+    </form>
+
+    {% if result %}
+    <div class="result-card">
+        <h3>Scan Analysis: {{ target }}</h3>
+        <pre>{{ result }}</pre>
+        
+        <div class="action-btns">
+            <a href="{{ url_for('download_pdf', scan_id=scan_id) }}" target="_blank" class="btn btn-pdf">
+                📄 Download Report
+            </a>
+            <a href="/history" class="btn btn-history">
+                📜 View History
+            </a>
+        </div>
+    </div>
+    {% endif %}
+    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+    <span style="background: var(--accent); color: #000; padding: 2px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: bold;">AI ANALYZED</span>
+    <span style="color: #94a3b8; font-size: 0.8rem;">Real-time threat remediation enabled.</span>
+</div>
+</div>
+
+</body>
+</html>

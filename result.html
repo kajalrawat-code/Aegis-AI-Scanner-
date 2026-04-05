@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aegis-AI Scan Report</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f8f9fa; margin: 0; padding: 40px; text-align: center; }
+        .container { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); display: inline-block; width: 90%; max-width: 950px; }
+        h1 { color: #333; margin-bottom: 20px; border-bottom: 2px solid #007bff; display: inline-block; padding-bottom: 10px; }
+        .url-box { background: #e9ecef; padding: 10px; border-radius: 8px; margin-bottom: 30px; font-weight: bold; color: #495057; }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 15px; border: 1px solid #dee2e6; text-align: left; }
+        th { background-color: #007bff; color: white; text-transform: uppercase; font-size: 14px; }
+        
+        .high { color: #721c24; background-color: #f8d7da; font-weight: bold; padding: 5px 10px; border-radius: 4px; }
+        .medium { color: #856404; background-color: #fff3cd; font-weight: bold; padding: 5px 10px; border-radius: 4px; }
+        
+        /* Secure Code Box Styling */
+        .code-fix-container { background: #282c34; color: #abb2bf; padding: 15px; border-radius: 8px; margin-top: 10px; font-family: 'Consolas', 'Monaco', monospace; font-size: 0.9em; text-align: left; border-left: 5px solid #61dafb; }
+        .code-label { color: #e06c75; font-weight: bold; display: block; margin-bottom: 5px; font-size: 0.8em; text-transform: uppercase; }
+        .code-text { color: #98c379; }
+
+        .no-vuln { background: #d4edda; color: #155724; padding: 20px; border-radius: 10px; border: 1px solid #c3e6cb; font-weight: bold; }
+        .btn-group { margin-top: 30px; display: flex; justify-content: center; gap: 15px; }
+        .btn { padding: 12px 25px; border-radius: 5px; text-decoration: none; font-weight: bold; transition: 0.3s; }
+        .btn-scan { background: #007bff; color: white; }
+        .btn-history { background: #6c757d; color: white; }
+        .btn:hover { opacity: 0.8; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>🛡️ Aegis-AI Scan Report</h1>
+        <div class="url-box">Target URL: {{ url_name }}</div>
+
+        {% if scan_status is string %}
+            <div style="color: #721c24; background: #f8d7da; padding: 15px; border-radius: 8px;">
+                ⚠️ {{ scan_status }}
+            </div>
+        {% elif scan_status|length > 0 %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Vulnerability Type</th>
+                        <th>Severity</th>
+                        <th>AI Recommended Fix</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for bug in scan_status %}
+                    <tr>
+                        <td>{{ bug.type }}</td>
+                        <td><span class="{{ bug.severity|lower }}">{{ bug.severity }}</span></td>
+                        <td>
+                            <strong>{{ bug.solution }}</strong>
+                            <div class="code-fix-container">
+                                <span class="code-label">// Secure Code Implementation:</span>
+                                <code class="code-text">{{ bug.code }}</code>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <div class="no-vuln">
+                ✅ No vulnerabilities found! Your website follows security best practices.
+            </div>
+        {% endif %}
+
+        <div class="btn-group">
+            <a href="/" class="btn btn-scan">Scan Another Website</a>
+            <a href="/history" class="btn btn-history">View Scan History</a>
+            <a href="/history" class="btn btn-history">View History</a>
+<button onclick="window.print()" class="btn" style="background: #28a745; color: white; cursor: pointer; margin-left: 10px; 
+border: none;">Download PDF Report</button>
+        </div>
+    </div>
+
+</body>
+</html>
